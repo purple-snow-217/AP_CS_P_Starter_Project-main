@@ -11,6 +11,9 @@ TagManager:
   - Ground
   - GroundCheck
   - Health potion
+  - Turret Projectile
+  - Player Projectile
+  - Projectile
   layers:
   - Default
   - TransparentFX
