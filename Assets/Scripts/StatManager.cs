@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class StatManager : MonoBehaviour
 {
-    public int health = 100;
+    public int health = 1000;
     public int coins = 0;
     public static StatManager original;
     public int xdestination = 0;

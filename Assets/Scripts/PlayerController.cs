@@ -26,6 +26,7 @@ public class PlayerController : MonoBehaviour
     StatManager stats;
     int jumpsremaining = 1;
     bool touchingground = true;
+    int teleportTimer = 0;
     private void Start()
     {
         stats = FindAnyObjectByType<StatManager>();
@@ -72,7 +73,6 @@ public class PlayerController : MonoBehaviour
         else if (other.gameObject.CompareTag("Spikes"))
         {
             changeHealth(-5);
-            print("Ouch! You hit the spikes.");
             //move backward to not hit the spike next frame
             transform.position += new Vector3(-0.1f * xvector, -0.1f * yvector, 0);
         }
@@ -95,7 +95,6 @@ public class PlayerController : MonoBehaviour
         {
             jumpsremaining = 1;
             touchingground = true;
-            print("On ground");
             if (platforming == true)
             {
                 yvector = 0;
@@ -111,7 +110,6 @@ public class PlayerController : MonoBehaviour
         if (other.CompareTag("Ground"))
         {
             touchingground = false;
-            print("Not on ground");
         }
     }
     private void Update()
@@ -146,10 +144,22 @@ public class PlayerController : MonoBehaviour
             //move the player
             rb.linearVelocityX=xvector;
         }
-        //if (stats.locating == true) {
-            //transform.position = new Vector3(stats.xdestination, stats.ydestination, 0);
-            //stats.locating = false;
-        //}
+        if (stats.locating) {
+            teleportTimer = 1000;
+            stats.locating = false;
+            print("Set timer");
+            print($"Stats = {stats}");
+        }
+        if (teleportTimer >= 0) {
+            teleportTimer--;
+            print(teleportTimer);
+            if (teleportTimer < 0) {
+                print("No longer locating");
+                transform.position = new Vector3(stats.xdestination, stats.ydestination, 0);
+                print("Relocated to " + stats.xdestination + ", " + stats.ydestination + ".");
+                print(transform.position);
+            }
+        }
     }
     
     void updateAnimation()

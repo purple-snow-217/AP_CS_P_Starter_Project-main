@@ -8,7 +8,7 @@ public class Turret_Projectile : MonoBehaviour
     int movetimer = 0;
     public Transform target;
     Vector3 target_position;
-    float speed = 0.001f;
+    float speed = 5;
     float xvector;
     float yvector;
     float xdist;
@@ -26,9 +26,10 @@ public class Turret_Projectile : MonoBehaviour
 
     private void Update()
     {
-        //transform.position = Vector3.MoveTowards(transform.position, target_position, speed * Time.deltaTime);
+        transform.position = Vector3.MoveTowards(transform.position, target_position, speed * Time.deltaTime);
         lifetimer--;
         movetimer--;
+        /*
         if (movetimer <= 0)
         { 
             target_position = target.position;
@@ -41,6 +42,8 @@ public class Turret_Projectile : MonoBehaviour
             movetimer = 500;
         }
         transform.position += new Vector3(xvector, yvector, 0);
+        // Unfortunately I had to remove this part because there were
+        // too many floating point errors occuring with the projectiles */
         if (transform.position == target_position)
         {
             Destroy(gameObject);
