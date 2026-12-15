@@ -10,11 +10,17 @@ public class StatManager : MonoBehaviour
     public int xdestination = 0;
     public int ydestination = 0;
     public bool locating = false;
+    public int attacktimer = 0;
+    GameObject player;
+    private void Start()
+    {
+    player = GameObject.FindWithTag("Player");
+    }
     
-    List<bool> coinscollected = new List<bool>();
+    [SerializeField] List<bool> coinscollected = new List<bool>();
+
     
     //StatManager.coinscollected = [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false];
-    public Array keyscollected;
     void Awake()
     {
         if (original != null && original != this)
@@ -41,5 +47,14 @@ public class StatManager : MonoBehaviour
     public void checkhealth()
     {
         print("You have " + health + " health remaining.");
+    }
+    private void Update()
+    {
+        if (locating)
+        {
+            print("Player relocated to " + xdestination + ", " + ydestination);
+            player.transform.position = new Vector3(xdestination, ydestination, 0);
+
+        }
     }
 }

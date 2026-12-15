@@ -144,7 +144,7 @@ public class PlayerController : MonoBehaviour
             //move the player
             rb.linearVelocityX=xvector;
         }
-        if (stats.locating) {
+        /*if (stats.locating) {
             teleportTimer = 1000;
             stats.locating = false;
             print("Set timer");
@@ -159,7 +159,7 @@ public class PlayerController : MonoBehaviour
                 print("Relocated to " + stats.xdestination + ", " + stats.ydestination + ".");
                 print(transform.position);
             }
-        }
+        }*/
     }
     
     void updateAnimation()
