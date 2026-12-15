@@ -7,6 +7,9 @@ public class StatManager : MonoBehaviour
     public int health = 100;
     public int coins = 0;
     public static StatManager original;
+    public int xdestination = 0;
+    public int ydestination = 0;
+    public bool locating = false;
     
     List<bool> coinscollected = new List<bool>();
     

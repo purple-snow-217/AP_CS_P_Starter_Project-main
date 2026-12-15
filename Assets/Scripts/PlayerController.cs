@@ -101,6 +101,10 @@ public class PlayerController : MonoBehaviour
                 yvector = 0;
             }
         }
+        else if (other.gameObject.CompareTag("CaveEntrance")) 
+        {
+            SceneManager.LoadScene("Platformer");
+        }
     }
     void OnTriggerExit2D(Collider2D other)
     {
@@ -142,7 +146,10 @@ public class PlayerController : MonoBehaviour
             //move the player
             rb.linearVelocityX=xvector;
         }
-       
+        //if (stats.locating == true) {
+            //transform.position = new Vector3(stats.xdestination, stats.ydestination, 0);
+            //stats.locating = false;
+        //}
     }
     
     void updateAnimation()
