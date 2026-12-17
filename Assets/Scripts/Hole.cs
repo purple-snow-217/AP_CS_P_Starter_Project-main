@@ -14,13 +14,17 @@ public class Hole : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other) 
     {
-        stats.locating = true;
-        stats.xdestination = xdestination;
-        stats.ydestination = ydestination;
-        print($"Destinations: ({xdestination}, {ydestination}");
-        print("Now locating");
+        print($"Hole collided with {other}");
+        if (other.CompareTag("Player")) {
+            stats.locating = true;
+            stats.teleportTimer = 2;
+            stats.xdestination = xdestination;
+            stats.ydestination = ydestination;
+            print($"Destinations: ({xdestination}, {ydestination})");
+            print("Now locating");
 
-        SceneManager.LoadScene("Platformer");
+            SceneManager.LoadScene("Platformer");
+        }
     }
     // Update is called once per frame
     void Update()

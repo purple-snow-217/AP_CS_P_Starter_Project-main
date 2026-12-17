@@ -26,7 +26,6 @@ public class PlayerController : MonoBehaviour
     StatManager stats;
     int jumpsremaining = 1;
     bool touchingground = true;
-    int teleportTimer = 0;
     private void Start()
     {
         stats = FindAnyObjectByType<StatManager>();
@@ -144,22 +143,24 @@ public class PlayerController : MonoBehaviour
             //move the player
             rb.linearVelocityX=xvector;
         }
-        /*if (stats.locating) {
-            teleportTimer = 1000;
+        if (stats.locating) {
             stats.locating = false;
-            print("Set timer");
-            print($"Stats = {stats}");
+            print($"Set timer to {stats.teleportTimer}");
         }
-        if (teleportTimer >= 0) {
-            teleportTimer--;
-            print(teleportTimer);
-            if (teleportTimer < 0) {
-                print("No longer locating");
-                transform.position = new Vector3(stats.xdestination, stats.ydestination, 0);
-                print("Relocated to " + stats.xdestination + ", " + stats.ydestination + ".");
-                print(transform.position);
-            }
-        }*/
+        else if (stats.teleportTimer > 1) {
+            stats.teleportTimer--;
+            print($"Countdown to teleport: {stats.teleportTimer}");
+        }
+        else {
+            print($"teleportTimer: {stats.teleportTimer}");
+        }
+        if (stats.teleportTimer == 1) {
+            stats.teleportTimer = 0;
+            print("No longer locating");
+            transform.position = new Vector3(stats.xdestination, stats.ydestination, 0);
+            print("Relocated to " + stats.xdestination + ", " + stats.ydestination + ".");
+            print(transform.position);
+        }
     }
     
     void updateAnimation()

@@ -11,6 +11,7 @@ public class StatManager : MonoBehaviour
     public int ydestination = 0;
     public bool locating = false;
     public int attacktimer = 0;
+    public int teleportTimer = 0;
     GameObject player;
     private void Start()
     {
