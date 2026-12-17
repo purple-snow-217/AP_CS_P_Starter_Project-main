@@ -25,7 +25,6 @@ public class PlayerController : MonoBehaviour
     Rigidbody2D rb;
     StatManager stats;
     int jumpsremaining = 1;
-    bool touchingground = true;
     private void Start()
     {
         stats = FindAnyObjectByType<StatManager>();
@@ -93,7 +92,6 @@ public class PlayerController : MonoBehaviour
         else if (other.gameObject.CompareTag("Ground"))
         {
             jumpsremaining = 1;
-            touchingground = true;
             if (platforming == true)
             {
                 yvector = 0;
@@ -106,10 +104,6 @@ public class PlayerController : MonoBehaviour
     }
     void OnTriggerExit2D(Collider2D other)
     {
-        if (other.CompareTag("Ground"))
-        {
-            touchingground = false;
-        }
     }
     private void Update()
     {
@@ -151,7 +145,7 @@ public class PlayerController : MonoBehaviour
             stats.teleportTimer--;
             print($"Countdown to teleport: {stats.teleportTimer}");
         }
-        else {
+        else if (stats.teleportTimer != 0) {
             print($"teleportTimer: {stats.teleportTimer}");
         }
         if (stats.teleportTimer == 1) {

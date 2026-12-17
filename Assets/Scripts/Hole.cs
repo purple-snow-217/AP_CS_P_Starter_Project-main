@@ -17,7 +17,7 @@ public class Hole : MonoBehaviour
         print($"Hole collided with {other}");
         if (other.CompareTag("Player")) {
             stats.locating = true;
-            stats.teleportTimer = 2;
+            stats.teleportTimer = 100;
             stats.xdestination = xdestination;
             stats.ydestination = ydestination;
             print($"Destinations: ({xdestination}, {ydestination})");

@@ -67,5 +67,5 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "AP_CS_P_Starter_Project-main.slnx"
+    "dotnet.defaultSolution": "AP_CS_P_Starter_Project-main od version.slnx"
 }

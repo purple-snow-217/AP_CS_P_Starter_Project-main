@@ -17,7 +17,7 @@ public class CaveExit : MonoBehaviour
         stats.locating = true;
         stats.xdestination = xdestination;
         stats.ydestination = ydestination;
-        stats.teleportTimer = 2;
+        stats.teleportTimer = 100;
         print($"Destinations: ({xdestination}, {ydestination}");
         print("Now locating");
 

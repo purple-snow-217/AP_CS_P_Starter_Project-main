@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -18,7 +19,7 @@ public class StatManager : MonoBehaviour
     player = GameObject.FindWithTag("Player");
     }
     
-    [SerializeField] List<bool> coinscollected = new List<bool>();
+    List<bool> coinscollected = new List<bool>();
 
     
     //StatManager.coinscollected = [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false];
